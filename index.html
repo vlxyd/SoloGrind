@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SoloGrind RPG</title>
+
+<style>
+:root {
+  --bg-main: #02010a;
+  --bg-card: rgba(18, 12, 36, 0.75);
+  --purple: #7c3aed;
+  --purple-soft: rgba(124, 58, 237, 0.25);
+  --text-main: #e5e7eb;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background:
+    radial-gradient(circle at top, #140b2e, var(--bg-main) 60%);
+  color: var(--text-main);
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.7;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 90px 20px;
+}
+
+h1, h2, h3 {
+  font-family: 'Orbitron', sans-serif;
+  letter-spacing: 1.4px;
+}
+
+h1 {
+  font-size: 3.1rem;
+  color: var(--purple);
+  text-shadow: 0 0 25px rgba(124, 58, 237, 0.4);
+}
+
+h2 {
+  margin-top: 90px;
+  margin-bottom: 20px;
+  font-size: 1.6rem;
+}
+
+p {
+  opacity: 0.9;
+}
+
+/* ===== Typing ===== */
+.typing {
+  margin-top: 12px;
+  font-size: 1.1rem;
+  min-height: 28px;
+}
+
+.cursor {
+  display: inline-block;
+  width: 8px;
+  background: var(--purple);
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* ===== Tag ===== */
+.tag {
+  display: inline-block;
+  margin-top: 16px;
+  padding: 6px 14px;
+  border: 1px solid var(--purple);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  box-shadow: 0 0 15px var(--purple-soft);
+}
+
+/* ===== Sections ===== */
+.section {
+  margin-top: 70px;
+}
+
+/* ===== Info Cards ===== */
+.info-box {
+  background: var(--bg-card);
+  border-left: 3px solid var(--purple);
+  padding: 22px;
+  margin-top: 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.info-box:hover {
+  transform: translateX(8px);
+  background: rgba(22, 14, 44, 0.95);
+  box-shadow: 0 0 30px var(--purple-soft);
+}
+
+.info-box h3 {
+  font-size: 1.1rem;
+  margin-bottom: 6px;
+}
+
+ul {
+  margin-top: 10px;
+  padding-left: 18px;
+}
+
+li {
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+
+/* ===== Subscription Cards ===== */
+.plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 30px;
+}
+
+.plan {
+  background: linear-gradient(
+    160deg,
+    rgba(30, 20, 60, 0.9),
+    rgba(12, 8, 28, 0.9)
+  );
+  border: 1px solid rgba(124, 58, 237, 0.25);
+  padding: 28px;
+  border-radius: 18px;
+  transition: all 0.35s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+.plan::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 18px;
+  opacity: 0;
+  box-shadow: inset 0 0 40px var(--purple-soft);
+  transition: opacity 0.3s ease;
+}
+
+.plan:hover::after {
+  opacity: 1;
+}
+
+.plan:hover {
+  transform: translateY(-8px) scale(1.03);
+  border-color: var(--purple);
+  box-shadow: 0 0 45px var(--purple-soft);
+}
+
+.price {
+  font-size: 1.7rem;
+  color: var(--purple);
+  margin-bottom: 12px;
+  text-shadow: 0 0 15px var(--purple-soft);
+}
+
+/* ===== Status ===== */
+.status {
+  margin-top: 90px;
+  padding: 34px;
+  border: 1px dashed rgba(124, 58, 237, 0.4);
+  border-radius: 14px;
+  text-align: center;
+  box-shadow: 0 0 25px rgba(124, 58, 237, 0.15);
+}
+
+/* ===== Footer ===== */
+footer {
+  margin-top: 110px;
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- HERO -->
+  <h1>SoloGrind</h1>
+
+  <div class="typing">
+    <span id="typed-text"></span><span class="cursor"></span>
+  </div>
+
+  <span class="tag">ALPHA BUILD</span>
+
+  <!-- OVERVIEW -->
+  <div class="section">
+    <h2>Overview</h2>
+    <p>
+      SoloGrind draws inspiration from <em>Solo Leveling</em>,
+      blending shadow-based progression with a crossover twist.
+      Power is earned, not given.
+    </p>
+  </div>
+
+  <!-- GAMEPLAY -->
+  <div class="section">
+    <h2>Gameplay Systems</h2>
+
+    <div class="info-box">
+      <h3>🗡️ Quest System</h3>
+      <p>Structured missions that shape your rise.</p>
+    </div>
+
+    <div class="info-box">
+      <h3>⚔️ Combat & Progression</h3>
+      <p>Hunt, clear dungeons, challenge gates, and climb towers.</p>
+    </div>
+
+    <div class="info-box">
+      <h3>🧪 Shops & Markets</h3>
+      <ul>
+        <li>Crates — chance-based weapons</li>
+        <li>Health Shop — efficient recovery</li>
+        <li>Potion Shop — HP & Mana</li>
+        <li>Night Market — shadow currency</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- SUBSCRIPTIONS -->
+  <div class="section">
+    <h2>Subscriptions</h2>
+
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">₱0</p>
+        <ul>
+          <li>Core RPG access</li>
+          <li>Standard rewards</li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <h3>Premium</h3>
+        <p class="price">₱99</p>
+        <ul>
+          <li>Battle Pass</li>
+          <li>Bonus EXP & Gold</li>
+          <li>Exclusive items</li>
+        </ul>
+      </div>
+
+      <div class="plan">
+        <h3>Prestige</h3>
+        <p class="price">₱199</p>
+        <ul>
+          <li>All Premium benefits</li>
+          <li>Exclusive titles</li>
+          <li>Higher drop rates</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATUS -->
+  <div class="status">
+    <h3>Development Status</h3>
+    <p>
+      SoloGrind is currently in ALPHA.
+      Progress is unstable, power is temporary, and balance is evolving.
+    </p>
+  </div>
+
+  <footer>
+    © SoloGrind RPG — Rise alone. Rule the shadows.
+  </footer>
+
+</div>
+
+<script>
+const texts = [
+  "Rise through the shadows.",
+  "Power is not given.",
+  "Only the strongest endure."
+];
+
+let i = 0, j = 0;
+
+(function type() {
+  const current = texts[i];
+  document.getElementById("typed-text").textContent =
+    current.slice(0, ++j);
+
+  if (j === current.length) {
+    setTimeout(() => {
+      j = 0;
+      i = (i + 1) % texts.length;
+    }, 1800);
+  }
+
+  setTimeout(type, 90);
+})();
+</script>
+
+</body>
+</html>
