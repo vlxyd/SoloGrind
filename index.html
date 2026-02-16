@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>SoloGrind RPG</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@600&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -27,11 +30,15 @@ body {
   line-height: 1.7;
 }
 
+/* ================= CONTAINER ================= */
+
 .container {
   max-width: 900px;
   margin: auto;
   padding: 90px 20px;
 }
+
+/* ================= HEADINGS ================= */
 
 h1, h2, h3 {
   font-family: 'Orbitron', sans-serif;
@@ -54,7 +61,8 @@ p {
   opacity: 0.9;
 }
 
-/* ===== Typing ===== */
+/* ================= TYPING ================= */
+
 .typing {
   margin-top: 12px;
   font-size: 1.1rem;
@@ -73,7 +81,8 @@ p {
   50% { opacity: 0; }
 }
 
-/* ===== Tag ===== */
+/* ================= TAG ================= */
+
 .tag {
   display: inline-block;
   margin-top: 16px;
@@ -84,12 +93,14 @@ p {
   box-shadow: 0 0 15px var(--purple-soft);
 }
 
-/* ===== Sections ===== */
+/* ================= SECTIONS ================= */
+
 .section {
   margin-top: 70px;
 }
 
-/* ===== Info Cards ===== */
+/* ================= INFO BOX ================= */
+
 .info-box {
   background: var(--bg-card);
   border-left: 3px solid var(--purple);
@@ -120,7 +131,8 @@ li {
   font-size: 0.95rem;
 }
 
-/* ===== Subscription Cards ===== */
+/* ================= PLANS ================= */
+
 .plans {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -169,7 +181,8 @@ li {
   text-shadow: 0 0 15px var(--purple-soft);
 }
 
-/* ===== Status ===== */
+/* ================= STATUS ================= */
+
 .status {
   margin-top: 90px;
   padding: 34px;
@@ -179,12 +192,81 @@ li {
   box-shadow: 0 0 25px rgba(124, 58, 237, 0.15);
 }
 
-/* ===== Footer ===== */
+/* ================= FOOTER ================= */
+
 footer {
   margin-top: 110px;
   text-align: center;
   font-size: 0.8rem;
   opacity: 0.6;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .container {
+    padding: 70px 20px;
+  }
+
+  h1 {
+    font-size: 2.6rem;
+  }
+
+  h2 {
+    margin-top: 70px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .container {
+    padding: 60px 18px;
+  }
+
+  h1 {
+    font-size: 2.2rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+    margin-top: 60px;
+  }
+
+  .info-box {
+    padding: 18px;
+  }
+
+  .plan {
+    padding: 22px;
+  }
+
+  .price {
+    font-size: 1.5rem;
+  }
+
+  .status {
+    padding: 24px;
+  }
+
+  footer {
+    margin-top: 80px;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.9rem;
+  }
+
+  .typing {
+    font-size: 1rem;
+  }
+
+  .plans {
+    gap: 16px;
+  }
 }
 </style>
 </head>
@@ -193,7 +275,6 @@ footer {
 
 <div class="container">
 
-  <!-- HERO -->
   <h1>SoloGrind</h1>
 
   <div class="typing">
@@ -202,7 +283,6 @@ footer {
 
   <span class="tag">ALPHA BUILD</span>
 
-  <!-- OVERVIEW -->
   <div class="section">
     <h2>Overview</h2>
     <p>
@@ -212,7 +292,6 @@ footer {
     </p>
   </div>
 
-  <!-- GAMEPLAY -->
   <div class="section">
     <h2>Gameplay Systems</h2>
 
@@ -237,7 +316,6 @@ footer {
     </div>
   </div>
 
-  <!-- SUBSCRIPTIONS -->
   <div class="section">
     <h2>Subscriptions</h2>
 
@@ -273,7 +351,6 @@ footer {
     </div>
   </div>
 
-  <!-- STATUS -->
   <div class="status">
     <h3>Development Status</h3>
     <p>
